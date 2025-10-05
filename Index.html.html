@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Candle Launch Timer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #111;
+      color: #fff;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      width: 100vw;
+      max-width: 100vw;
+      padding: 0 100px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .timer {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: clamp(2rem, 16vw, 14rem);
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      background: rgba(255,255,255,0.04);
+      border-radius: 2vw;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.4);
+      user-select: none;
+      margin-bottom: 2vw;
+      text-align: center;
+    }
+    .subtitle {
+      margin-top: 0.5em;
+      font-size: clamp(1rem, 8vw, 7rem);
+      opacity: 0.6;
+      font-weight: 500;
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 8vw;
+      }
+      .timer {
+        font-size: 10vw;
+      }
+      .subtitle {
+        font-size: 5vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="timer" id="timer">--:--</div>
+    <div class="subtitle">Candle Launch</div>
+  </div>
+  <script>
+    // Target date: October 19, 2025 00:00:00 UTC
+    const target = new Date(Date.UTC(2025, 9, 19, 0, 0, 0)); // months are 0-based
+
+    function updateTimer() {
+      const now = new Date();
+      let diff = Math.floor((target - now) / 1000); // in seconds
+
+      if (diff < 0) diff = 0;
+
+      const hours = Math.floor(diff / 3600);
+      const minutes = Math.floor((diff % 3600) / 60);
+
+      // Pad with zero if needed
+      const pad = n => n.toString().padStart(2, '0');
+      document.getElementById('timer').textContent = `${pad(hours)}:${pad(minutes)}`;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000 * 10); // update every 10 seconds (saves battery)
+  </script>
+</body>
+</html>
